@@ -74,11 +74,6 @@ const About = (props) => {
                   id="panelsStayOpen-collapseThree"
                   className="accordion-collapse collapse"
                 >
-                  <div className="accordion-body">
-                    <strong>
-                      I'm grateful to my family and friends for their support and encouragement.
-                    </strong>
-                  </div>
                 </div>
               </div>
               <div className="accordion-item">
