@@ -4,7 +4,7 @@ const About = (props) => {
   return (
     <div className="Full-about">
       <div className="container">
-        <h1>About US</h1>
+        <h1>About</h1>
         <div className="container">
           <div>
             <div className="accordion" id="accordionPanelsStayOpenExample">
@@ -23,7 +23,7 @@ const About = (props) => {
                     aria-expanded="true"
                     aria-controls="panelsStayOpen-collapseOne"
                   >
-                    My MESSAGE FOR U
+                    About the App
                   </button>
                 </h2>
                 <div
@@ -31,7 +31,7 @@ const About = (props) => {
                   className="accordion-collapse collapse show"
                 >
                   <div className="accordion-body">
-                    <strong>Hey this is me</strong>
+                    <strong>BhaveshApp is a personal project where I build useful text tools and experiment with web development.</strong>
                   </div>
                 </div>
               </div>
@@ -45,7 +45,7 @@ const About = (props) => {
                     aria-expanded="false"
                     aria-controls="panelsStayOpen-collapseTwo"
                   >
-                    My info
+                    About Me
                   </button>
                 </h2>
                 <div
@@ -53,7 +53,7 @@ const About = (props) => {
                   className="accordion-collapse collapse"
                 > 
                   <div className="accordion-body">
-                    <strong>My name is BHAVESH.</strong>
+                    <strong>Hi, I'm Bhavesh, a first-year B.Tech CSE student interested in programming and building useful applications.</strong>
                   </div>
                 </div>
               </div>
@@ -67,7 +67,7 @@ const About = (props) => {
                     aria-expanded="false"
                     aria-controls="panelsStayOpen-collapseThree"
                   >
-                    My family
+                    Acknowledgements
                   </button>
                 </h2>
                 <div
@@ -76,8 +76,7 @@ const About = (props) => {
                 >
                   <div className="accordion-body">
                     <strong>
-                      I dedicate all hapiness to my faimly and my friend
-                      KHUSHI.
+                      I'm grateful to my family and friends for their support and encouragement.
                     </strong>
                   </div>
                 </div>
@@ -92,7 +91,7 @@ const About = (props) => {
                     aria-expanded="false"
                     aria-controls="panelsStayOpen-collapseFour"
                   >
-                    Contact us
+                    Contact
                   </button>
                 </h2>
                 <div
@@ -101,7 +100,7 @@ const About = (props) => {
                 >
                   <div className="accordion-body">
                     <a href="https://wa.me/919817100103" target="_blank"  style={{ color: 'blue', textDecoration: 'none',fontSize:'1.3rem' }}>
-                      Message us on WhatsApp
+                      Message me on WhatsApp
                     </a>
                     <br/>
                   </div>
@@ -109,8 +108,8 @@ const About = (props) => {
                 
               </div>
               <div className="my-3">
-              <strong style={{fontSize:"1.6rem"}}>To Visit our new website :</strong> 
-              <a  href="https://codingwithbhavesh.github.io/Lock_information/"  target="_blank"  style={{ color: 'blue', textDecoration: 'none' }}> CLICK HERE</a>
+              <strong style={{fontSize:"1.6rem"}}>Explore my other project:</strong> 
+              <a  href="https://codingwithbhavesh.github.io/Lock_information/"  target="_blank"  style={{ color: 'blue', textDecoration: 'none' }}> LockInfo</a>
             </div>
             </div>
           </div>

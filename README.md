@@ -1,4 +1,12 @@
-# Getting Started with Create React App
+# BhaveshApp
+
+A student-built React web app for everyday text editing and analysis, with a simple dice game.
+
+I built this project to practise web development and explore practical ideas.
+
+[Live website](https://codingwithbhavesh.github.io/BhaveshApp/)
+
+## Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
