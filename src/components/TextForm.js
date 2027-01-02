@@ -1,356 +1,260 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
-const TextForm =  (props) => {
-  const [text,setText] = useState('');
-  // text="new test"wrong way to change state
+const DRAFT_KEY = 'bhaveshapp.draft';
+const HISTORY_LIMIT = 30;
 
+function savedDraft() {
+  try { return localStorage.getItem(DRAFT_KEY); }
+  catch { return null; }
+}
 
-  const handleUpClick = ()=>{
-    // console.log('Uppercase was clicked' + text)
-      let newText= text.toUpperCase()
-      setText(newText)  
-      props.showAlert("Converted to Uppercase","success")
-    }
-  const handleUpClick2 =()=>{
-      let newText=text.toLowerCase()
-      setText(newText);
-      props.showAlert("Converted to LowerCase","success");
-    } 
-    
-    
-    const handleClear =()=>{
-      warningClear(); 
-      let newText= ' ';
-      setText(newText);
-      props.showAlert("Clear text Successfully","success");
-    }
+function toBubbles(text) {
+  const letters = '🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩';
+  const bubbles = Array.from(letters);
+  const digits = '⓪①②③④⑤⑥⑦⑧⑨';
+  return Array.from(text).map(char => {
+    if (/[a-z]/i.test(char)) return bubbles[char.toUpperCase().charCodeAt(0) - 65];
+    if (/[0-9]/.test(char)) return digits[Number(char)];
+    return char;
+  }).join('');
+}
 
-    const handleCopy = ()=>{
-      navigator.clipboard.writeText(text);
-      props.showAlert('Text Copied;','sucess')
-    }
-
-
-
-  // function TextAreaWithUndoRedo() {
-    // const [text, setText] = useState("");
-    // for redo and undo
-    const [history, setHistory] = useState([]);
-    const [redoStack, setRedoStack] = useState([]);
-  
-    const handleChange = (event) => {
-      // Save current text to history
-      setHistory([...history, text]);
-      setRedoStack([]); // Clear the redo stack when new changes are made
-      setText(event.target.value);
-    };
-  
-    const handleUndo = () => {
-      if (history.length > 0) {
-        const previousState = history[history.length - 1];
-        setRedoStack([text, ...redoStack]); // Save current text to redo stack
-        setText(previousState);
-        setHistory(history.slice(0, -1)); // Remove last entry from history
-      }
-    };
-  
-    const handleRedo = () => {
-      if (redoStack.length > 0) {
-        const nextState = redoStack[0];
-        setHistory([...history, text]); // Save current text to history
-        setText(nextState);
-        setRedoStack(redoStack.slice(1)); // Remove first entry from redo stack
-      }
-    };
-
-    const [lines, setLines] = useState([]);
-    const [duplicates, setDuplicates] = useState([]);
-    const [showConfirmation, setShowConfirmation] = useState(false);
-    const [lineToRemove, setLineToRemove] = useState('');
-  
-
-    const findDuplicates = () => {
-      const linesArray = text.split('\n');
-      const seen = new Set();
-      const duplicatesSet = new Set();
-  
-      linesArray.forEach(line => {
-        if (seen.has(line)) {
-          duplicatesSet.add(line);
-        } else {
-          seen.add(line);
-        }
-      });
-  
-      setLines(linesArray);
-      setDuplicates(Array.from(duplicatesSet));
-      setShowConfirmation(duplicatesSet.size > 0);
-    };
-  
-    const handleRemoveDuplicate = () => {
-      const filteredLines = lines.filter(line => line !== lineToRemove);
-      setText(filteredLines.join('\n'));
-      setShowConfirmation(false);
-    };
-
-
-
-    const capitalizeWords = () => {
-      const words = text.split(' ');
-    // "is "jasa word ka "i" capital na hoo
-      const capitalizedWords = words.map(word => {
-        if (word.length > 0 && word[0].toLowerCase() !== 'i') {
-          return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-        } else {
-          return word; // Keep the word as it is if it starts with "i"
-        }
-      });
-      setText(capitalizedWords.join(' '));
-    };
-
-    
-
-  const charMap = {
-    'a': '🅐', 'b': '🅑', 'c': '🅒', 'd': '🅓', 'e': '🅔', 'f': '🅕',
-    'g': '🅖', 'h': '🅗', 'i': '🅘', 'j': '🅙', 'k': '🅚', 'l': '🅛',
-    'm': '🅜', 'n': '🅝', 'o': '🅞', 'p': '🅟', 'q': '🅠', 'r': '🅡',
-    's': '🅢', 't': '🅣', 'u': '🅤', 'v': '🅥', 'w': '🅦', 'x': '🅧',
-    'y': '🅨', 'z': '🅩',
-    'A': '🅐', 'B': '🅑', 'C': '🅒', 'D': '🅓', 'E': '🅔', 'F': '🅕',
-    'G': '🅖', 'H': '🅗', 'I': '🅘', 'J': '🅙', 'K': '🅚', 'L': '🅛',
-    'M': '🅜', 'N': '🅝', 'O': '🅞', 'P': '🅟', 'Q': '🅠', 'R': '🅡',
-    'S': '🅢', 'T': '🅣', 'U': '🅤', 'V': '🅥', 'W': '🅦', 'X': '🅧',
-    'Y': '🅨', 'Z': '🅩',
-    '0': '⓪', '1': '①', '2': '②', '3': '③', '4': '④', '5': '⑤',
-    '6': '⑥', '7': '⑦', '8': '⑧', '9': '⑨',
-  };
-
-  const [originalText, setOriginalText] = useState('');
-
-  const convertToSpecialFormat = () => {
-    setOriginalText(text); // Save the current text before converting
-    const convertedText = Array.from(text).map(char => charMap[char] || char).join('');
-    setText(convertedText);
-  };
-
-  const undoConversion = () => {
-    setText(originalText); // Restore the original text
-  };
-
-  
-    const handleCombineChange=(event)=>{
-      // handleChange(event);
-      handleOnChange(event);
-
-    }
-  // const handleUpClick4 =()=>{
-  //   // let newText=text.usingstr();
-  //   setText(newText);
-  // } 
-
-  // var str1={text};
-  // function usingstr() {
-    //   let slices= str1.slice(1,4)
-    //   console.log(slices)
-    // }
-  // usingstr();
-
-  
-// used in clear text
-  const warningClear =()=>{
-    if(text.length>0){
-        alert(`WARNING:Are you sure,you wanted to clear text.`)
-    }
-  }
-  
-  const handleOnChange =(event)=>{
-    // console.log('On Change');
-    setText(event.target.value)
-  }
-
-  // document.querySelector('.container').addEventListener('mouseenter', function() {
-  //   const hoverText = this.querySelector('.hover-text');
-  //   hoverText.style.visibility = 'visible';
-  //   hoverText.style.opacity = '1';
-    
-  //   setTimeout(function() {
-  //     hoverText.style.visibility = 'hidden';
-  //     hoverText.style.opacity = '0';
-  //   }, 3000); // 3000 milliseconds = 3 seconds
-  // });
-  
-
-
-
-// const StyledButton = ({ disabled }) => {
-//   const commonStyles = {
-//     backgroundColor: 'blue',
-//     color: 'white',
-//     border: 'none',
-//     padding: '10px 20px',
-//     cursor: disabled ? 'not-allowed' : 'pointer',
-//     opacity: disabled ? 0.5 : 1,
-//   };
-
-// tryy
-  // const afunction = ()=>{
-  //   text.split(" ").filter((elemt)=>{ return elemt.length!==0} )
-  //   returrn
-  // }
-  // const button = document.getElementsByClassName ('button');
-  //   const bbb=()=>{
-    //     if(button!='disabled'){
-//       button.style.backgroundColor ="red"
-//     }
-//     else{
-//         button.style.backgroundColor ="pink"
-
-//       }
-//     }
-
-// }
-  // const userConfirmed = window.confirm("Do you want to proceed?");
-  // if (userConfirmed) {
-  //   console.log("User selected Yes");
-  //   // Add your logic for Yes option here
-  // } else {
-  //   console.log("User selected No");
-  //   // Add your logic for No option here
-  // }
-  
-  // const [rows, setRows] = useState(50);  // Default rows for larger screens
-  // const [cols, setCols] = useState(500); // Default cols for larger screens
-
-  // useEffect(() => {
-  //   const adjustTextarea = () => {
-  //     if (window.innerWidth <= 700) {
-  //       setRows(10);  // Set rows to 10 for mobile
-  //       setCols(42);  // Set cols to 30 for mobile
-  //     } else {
-  //       setRows(9);   // Set default rows for larger screens
-  //       setCols(130);  // Set default cols for larger screens
-  //     }
-  //   };
-
-  //   window.addEventListener('resize', adjustTextarea);
-  //   adjustTextarea(); // Call on initial load
-
-  //   return () => window.removeEventListener('resize', adjustTextarea);
-  // }, []);
-
-  const [rows, setRows] = useState(10);
-  const [cols, setCols] = useState(30);
-
-  useEffect(() => {
-    const screenWidth = window.innerWidth;
-    const screenHeight = window.innerHeight;
-
-    // Set base size for normal PC
-    const baseWidth = 900;  
-    const baseHeight = 700; 
-
-    // Adjust rows and columns based on screen size
-    const calculatedCols = Math.floor((screenWidth / baseWidth) * 30);
-    const calculatedRows = Math.floor((screenHeight / baseHeight) * 10);
-
-    setCols(calculatedCols > 15 ? calculatedCols : 15); // Minimum cols for PC
-    setRows(calculatedRows > 5 ? calculatedRows : 5);   // Minimum rows for phone
-  }, []);
-
-  
-
+export default function TextForm({ showAlert }) {
+  const [editor, setEditor] = useState(() => ({ past: [], text: savedDraft() ?? '', future: [] }));
+  const [saveDraft, setSaveDraft] = useState(() => savedDraft() !== null);
   const [showMore, setShowMore] = useState(false);
+  const [originalText, setOriginalText] = useState(null);
+  const [duplicateOpen, setDuplicateOpen] = useState(false);
+  const [replaceOpen, setReplaceOpen] = useState(false);
+  const [find, setFind] = useState('');
+  const [replacement, setReplacement] = useState('');
+  const text = editor.text;
 
-  const handleMoreClick = () => {
-    setShowMore(true);
+  // Every edit uses one history, including typing and all transformations.
+  function changeText(next) {
+    setEditor(prev => next === prev.text ? prev : {
+      past: [...prev.past, prev.text].slice(-HISTORY_LIMIT),
+      text: next,
+      future: []
+    });
   }
-  const handleLessClick = () => {
-    setShowMore(false); // Hide extra buttons
-  };
 
-  
-  let forCounting = 0.008*text.split(" ").filter((elemt)=>{ return elemt.length!==0 } ).length;
-  let buttonStyle =()=>{
-    return{
-      color:props.mode==='light'?'black' : 'white',
+  function undo() {
+    setEditor(prev => prev.past.length === 0 ? prev : {
+      past: prev.past.slice(0, -1),
+      text: prev.past[prev.past.length - 1],
+      future: [prev.text, ...prev.future]
+    });
+  }
+
+  function redo() {
+    setEditor(prev => prev.future.length === 0 ? prev : {
+      past: [...prev.past, prev.text].slice(-HISTORY_LIMIT),
+      text: prev.future[0],
+      future: prev.future.slice(1)
+    });
+  }
+
+  // Saving is optional, local to this browser, and disabled by default.
+  useEffect(() => {
+    if (!saveDraft) return;
+    try { localStorage.setItem(DRAFT_KEY, text); }
+    catch { setSaveDraft(false); showAlert('Could not save the draft on this device.', 'error'); }
+  }, [text, saveDraft]);
+
+  function toggleSaving(checked) {
+    setSaveDraft(checked);
+    if (!checked) {
+      try { localStorage.removeItem(DRAFT_KEY); }
+      catch { showAlert('Could not remove the saved draft.', 'error'); }
     }
   }
-  let textareaStyle=()=>{
-    return{
-      // color: 'brown    ',
-      resize:"none",
-      backgroundColor:props.mode==='light'?'white':'#515151',
-      color:props.mode==='light'?'black':'white',
 
-    }  
+  function keyboardShortcuts(event) {
+    if (!(event.ctrlKey || event.metaKey)) return;
+    const key = event.key.toLowerCase();
+    if (key === 'z') {
+      event.preventDefault();
+      if (event.shiftKey) redo();
+      else undo();
+    } else if (key === 'y') {
+      event.preventDefault();
+      redo();
+    }
   }
 
+  function transform(next, message) {
+    changeText(next);
+    if (message) showAlert(message);
+  }
 
-  return (
-    <>
-      <div className=" forMobileDarkMode">
-          <div className="img" onClick={props.toggleMode}>  </div>
-              {/* <label className=" darkModeName form-check-label"   h
-              tmlFor="flexSwitchCheckDefault" style={{color:props.mode==='light'?'black':'skyblue'}}><strong>{props.mode==='light'?'Enable Dark Mode':'Dark Mode Enabled'}</strong></label> */}
-          </div>
+  function clearText() {
+    if (window.confirm('Clear all text? You can undo this change.')) {
+      transform('', 'Text cleared.');
+      setDuplicateOpen(false);
+    }
+  }
 
-{/*     <div className='container my-3' style={{color:{props.mode==='light'?'dark':'light'}}}>  ismaa color or any property drectly accept string value we should remove braces from it (unnecessary) */}
-    <div className='container my-3' style={{color:props.mode==='light'?'black':'white'}}>
-      <div className='heading-movement'><h1 className='mainheading ' >{props.heading}</h1></div> {/* we can also use like that in all individiusll.. className={`text-${props.mode==='light'?'dark':'light'}`} it means agr modw light h to text-dark kr do vrna text-light kro {text-light,dark is property}*/}
-        <div className="mb-3">
-        <textarea spellCheck='false' style={{ ...textareaStyle() , width: "100%" }}   className='Form-control textArea' value={text} onChange={handleCombineChange} id='myBox'  rows={rows} cols={cols} ></textarea> 
-         {/* we can use placeholder='Enter Text Here' but its color orashn krying */}
-        </div>
-        {/* style={{border:'1px solid white',color:props.mode==='light'?'blue':'white'}} ,style={{color:props.mode==='light'?'black':'white'}} */}
-        <button  disabled={text.length===0}        style={buttonStyle()}    className=" button btn  btn-lg mx-2 my-1"           onClick={handleUpClick}>UPPERCASE</button>
-        <button  disabled={text.length===0}        style={buttonStyle()}    className="button btn btn-lg mx-2 my-1"             onClick={handleUpClick2}>lowercase</button>
-        <button  disabled={text.length===0}        style={buttonStyle()}    className="button btn btn-lg mx-2 my-1"             onClick={handleClear}>Clear Text</button>
-        {showMore ? (<> 
-        <button  disabled={text.length===0}        style={buttonStyle()}    className="button btn btn-lg mx-2 my-1"             onClick={handleCopy}>Copy text </button>
-        <button  disabled={history.length === 0}   style={buttonStyle()}    className="button mobile-only btn btn-lg mx-2 my-1" onClick={handleUndo} onChange={handleChange}> Undooooo </button>        
-        <button  disabled={redoStack.length === 0} style={buttonStyle()}    className="button             btn btn-lg mx-2 my-1" onClick={handleRedo} onChange={handleChange}> Redo</button>    
-        <button  disabled={text.length===0}        style={buttonStyle()}    className="button btn btn-lg mx-2 my-1"             onClick={findDuplicates}>findDuplicates</button>
-        <button  disabled={text.length===0}        style={buttonStyle()}    className="button btn btn-lg mx-2 my-1"             onClick={capitalizeWords}>Title Case </button>
-        <button  disabled={text.length===0}        style={buttonStyle()}    className="button btn btn-lg mx-2 my-1"             onClick={convertToSpecialFormat}>BubblesFormat </button>
-        <button  disabled={text.length===0}        style={buttonStyle()}    className="button btn btn-lg mx-2 my-1"             onClick={undoConversion}>handleConvertToOriginal </button>
-        <button onClick={handleLessClick }  className="changingButton button btn  mx-2 my-1">Show Less</button> {/* Show Less button */}
-        </>
-        
-      ): (<button className="changingButton button btn   mx-2 " onClick={handleMoreClick}>More</button>)}
-        {showConfirmation && (
-        <div>
-          <h3>Duplicate Lines Found:</h3>
-          <ul>
-            {duplicates.map((line, index) => (
-              <li key={index}>
-                {line} <button onClick={() => {
-                  setLineToRemove(line);
-                  handleRemoveDuplicate();
-                }}>Remove</button>
-              </li>
-            ))}
-            
-          </ul>
-          
-        </div>
-        
-      )}
-        </div>
-    <div className="container my-3"  style={{color:props.mode==='light'?'black':'white'}}>
-      <h2 className='heading-moreinf' >More Information about text above</h2>
-      <p className='moreinf'> {text.split(/\s/).filter((elemt)=>{ return elemt.length!==0 } ).length} Words AND {text.length} Characters
-      {/* filter function is uded to extract only those elements fro list or collecton that satidfy specoific condition like the function above */}
-      {/* {forCounting variable is defned above} thats is 0.008*text.split(" ").filter((elemt)=>{ return elemt.length!==0 } ).length */} | {forCounting} Minutes and {forCounting*60} Second take to read this.</p>
+  async function copyText() {
+    try {
+      await navigator.clipboard.writeText(text);
+      showAlert('Text copied.');
+    } catch {
+      showAlert('Clipboard unavailable. Select the text and copy it manually.', 'error');
+    }
+  }
+
+  function downloadText() {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'bhavesh-text.txt';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showAlert('Text file ready.');
+  }
+
+  function bubbleFormat() {
+    const next = toBubbles(text);
+    if (next === text) return;
+    setOriginalText(text);
+    changeText(next);
+    showAlert('Bubble format applied.');
+  }
+
+  function restoreOriginal() {
+    if (originalText === null) return;
+    changeText(originalText);
+    setOriginalText(null);
+    showAlert('Original text restored.');
+  }
+
+  const duplicates = useMemo(() => {
+    if (!duplicateOpen) return [];
+    const counts = new Map();
+    text.split('\n').forEach(line => counts.set(line, (counts.get(line) || 0) + 1));
+    return [...counts].filter(([, count]) => count > 1);
+  }, [text, duplicateOpen]);
+
+  function removeDuplicates(selectedLine) {
+    const seen = new Set();
+    const next = text.split('\n').filter(line => {
+      if (selectedLine !== undefined && line !== selectedLine) return true;
+      if (seen.has(line)) return false;
+      seen.add(line);
+      return true;
+    }).join('\n');
+    transform(next, 'Duplicate copies removed.');
+  }
+
+  function replaceAll() {
+    if (!find) return;
+    const pieces = text.split(find);
+    const count = pieces.length - 1;
+    if (!count) { showAlert('No matching text found.', 'error'); return; }
+    transform(pieces.join(replacement), count + ' occurrence(s) replaced.');
+  }
+
+  const stats = useMemo(() => {
+    const trimmed = text.trim();
+    const words = trimmed ? trimmed.split(/\s+/).length : 0;
+    const seconds = Math.ceil(words * 60 / 200);
+    return {
+      words,
+      characters: Array.from(text).length,
+      sentences: trimmed ? trimmed.split(/[.!?]+/).filter(part => part.trim()).length : 0,
+      paragraphs: trimmed ? trimmed.split(/\n\s*\n/).length : 0,
+      lines: text ? text.split('\n').length : 0,
+      readingTime: Math.floor(seconds / 60) + ' min ' + (seconds % 60) + ' sec'
+    };
+  }, [text]);
+
+  const empty = text.length === 0;
+  const textButton = (label, action, disabled = empty) =>
+    <button key={label} type="button" className="btn btn-outline-primary" onClick={action} disabled={disabled}>{label}</button>;
+
+  return <div className="text-editor">
+    <h1 className="h2 mb-3">Enter text to analyze</h1>
+    <label htmlFor="myBox" className="form-label">Your text</label>
+    <textarea id="myBox" className="form-control editor-input" value={text}
+      placeholder="Type or paste your text here…" spellCheck={false}
+      onChange={event => changeText(event.target.value)} onKeyDown={keyboardShortcuts} />
+
+    <div className="d-flex flex-wrap gap-2 mt-3" aria-label="Text editing tools">
+      {textButton('UPPERCASE', () => transform(text.toUpperCase(), 'Converted to uppercase.'))}
+      {textButton('lowercase', () => transform(text.toLowerCase(), 'Converted to lowercase.'))}
+      {textButton('Clear Text', clearText)}
+      {textButton('Copy text', copyText)}
+      {textButton('Undo', undo, editor.past.length === 0)}
+      {textButton('Redo', redo, editor.future.length === 0)}
+      <button className="btn btn-secondary" type="button" aria-expanded={showMore}
+        onClick={() => setShowMore(v => !v)}>{showMore ? 'Show Less' : 'More'}</button>
     </div>
-    <div className="container my-1" style={{color:props.mode==='light'?'black':'white'}}>
-      <h3 id='preview' >Preview:</h3>
-      <div id='preview-msg' style={{overflow: "hidden", whiteSpace: "normal", margin: "10px 0 10px"}} >{text.length>0?text:"Enter something to get preview(In box above )"}</div>
 
-          
+    {showMore && <div className="d-flex flex-wrap gap-2 mt-2">
+      {textButton('Title Case', () => transform(text.replace(/\S+/g, word =>
+        word.toLowerCase().replace(/\p{L}/u, char => char.toUpperCase())), 'Title case applied.'))}
+      {textButton('Bubble Format', bubbleFormat)}
+      {textButton('Restore Original', restoreOriginal, originalText === null)}
+      {textButton('Find Duplicates', () => setDuplicateOpen(v => !v))}
+      {textButton('Find & Replace', () => setReplaceOpen(v => !v), false)}
+      {textButton('Remove Extra Spaces', () => transform(text.split('\n')
+        .map(line => line.replace(/[ \t]+/g, ' ').trim()).join('\n'), 'Extra spaces removed.'))}
+      {textButton('Remove Empty Lines', () => transform(text.split('\n')
+        .filter(line => line.trim() !== '').join('\n'), 'Empty lines removed.'))}
+      {textButton('Download TXT', downloadText)}
+    </div>}
 
+    {duplicateOpen && <section className="tool-panel mt-3" aria-label="Duplicate lines">
+      <div className="d-flex align-items-center justify-content-between gap-2">
+        <h2 className="h5 mb-0">Duplicate Lines Found</h2>
+        <button type="button" className="btn-close" aria-label="Close duplicate lines" onClick={() => setDuplicateOpen(false)} />
+      </div>
+      {duplicates.length === 0 ? <p className="mb-0 mt-2">No duplicate lines found.</p> : <>
+        <ul className="list-group list-group-flush my-2">
+          {duplicates.map(([line, count]) => <li className="list-group-item d-flex align-items-center gap-2" key={line}>
+            <span className="duplicate-line flex-grow-1">{line || '(empty line)'} <small>({count} copies)</small></span>
+            <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => removeDuplicates(line)}>Remove copies</button>
+          </li>)}
+        </ul>
+        <button type="button" className="btn btn-primary" onClick={() => removeDuplicates()}>Remove all duplicate copies</button>
+      </>}
+    </section>}
+
+    {replaceOpen && <section className="tool-panel mt-3" aria-label="Find and replace">
+      <h2 className="h5">Find &amp; Replace</h2>
+      <div className="row g-2">
+        <div className="col-sm-6"><label className="form-label" htmlFor="find">Find (case-sensitive)</label>
+          <input className="form-control" id="find" value={find} onChange={e => setFind(e.target.value)} /></div>
+        <div className="col-sm-6"><label className="form-label" htmlFor="replacement">Replace with</label>
+          <input className="form-control" id="replacement" value={replacement} onChange={e => setReplacement(e.target.value)} /></div>
+      </div>
+      <div className="d-flex gap-2 mt-3">
+        <button className="btn btn-primary" type="button" disabled={!find || empty} onClick={replaceAll}>Replace all</button>
+        <button className="btn btn-outline-secondary" type="button" onClick={() => setReplaceOpen(false)}>Close</button>
+      </div>
+    </section>}
+
+    <div className="form-check mt-3">
+      <input className="form-check-input" type="checkbox" id="saveDraft" checked={saveDraft}
+        onChange={event => toggleSaving(event.target.checked)} />
+      <label className="form-check-label" htmlFor="saveDraft">Save draft on this browser</label>
+      <p className="small text-body-secondary mb-0">Optional. Text stays on this device; avoid saving private text on shared devices.</p>
     </div>
-    </>
-  )
-};
 
-export default TextForm;
+    <section className="mt-4" aria-label="Text statistics">
+      <h2 className="h5">Text summary</h2>
+      <dl className="stats-grid">
+        {[['Words', stats.words], ['Characters', stats.characters], ['Sentences (est.)', stats.sentences],
+          ['Paragraphs', stats.paragraphs], ['Lines', stats.lines], ['Reading time', stats.readingTime]].map(([label, value]) =>
+          <div className="stat" key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </section>
+    <section className="mt-4">
+      <h2 className="h5">Preview</h2>
+      <div id="preview-msg" className="preview border rounded p-3">{text || 'Your text preview will appear here.'}</div>
+    </section>
+  </div>;
+}
