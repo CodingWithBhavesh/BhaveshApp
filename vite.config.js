@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const base = '/BhaveshApp/';
-const publicAssets = ['favicon.jpeg', 'manifest.json', 'robots.txt'];
+const publicAssets = ['icon-192.png', 'icon-512.png', 'manifest.json', 'robots.txt'];
 const csp = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
 function productionSecurity() {
   return {

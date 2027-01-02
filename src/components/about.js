@@ -1,116 +1,24 @@
-import React from "react";
+import React from 'react';
 
-const About = (props) => {
-  return (
-    <div className="Full-about">
-      <div className="container">
-        <h1>About</h1>
-        <div className="container">
-          <div>
-            <div className="accordion" id="accordionPanelsStayOpenExample">
-              <div
-                className="accordion-item"
-                style={{
-                  backgroundColor: props.mode === "light" ? "black" : "white",
-                }}
-              >
-                <h2 className="accordion-header">
-                  <button
-                    className="accordion-button"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#panelsStayOpen-collapseOne"
-                    aria-expanded="true"
-                    aria-controls="panelsStayOpen-collapseOne"
-                  >
-                    About the App
-                  </button>
-                </h2>
-                <div
-                  id="panelsStayOpen-collapseOne"
-                  className="accordion-collapse collapse show"
-                >
-                  <div className="accordion-body">
-                    <strong>BhaveshApp is a personal project where I build useful text tools and experiment with web development.</strong>
-                  </div>
-                </div>
-              </div>
-              <div className="accordion-item">
-                <h2 className="accordion-header">
-                  <button
-                    className="accordion-button collapsed"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#panelsStayOpen-collapseTwo"
-                    aaria-expanded="false"
-                    aria-controls="panelsStayOpen-collapseTwo"
-                  >
-                    About Me
-                  </button>
-                </h2>
-                <div
-                  id="panelsStayOpen-collapseTwo"
-                  className="accordion-collapse collapse"
-                > 
-                  <div className="accordion-body">
-                    <strong>Hi, I'm Bhavesh, a first-year B.Tech CSE student interested in programming and building useful applications.</strong>
-                  </div>
-                </div>
-              </div>
-              <div className="accordion-item">
-                <h2 className="accordion-header">
-                  <button
-                    className="accordion-button collapsed"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#panelsStayOpen-collapseThree"
-                    aaria-expanded="false"
-                    aria-controls="panelsStayOpen-collapseThree"
-                  >
-                    Acknowledgements
-                  </button>
-                </h2>
-                <div
-                  id="panelsStayOpen-collapseThree"
-                  className="accordion-collapse collapse"
-                >
-                </div>
-              </div>
-              <div className="accordion-item">
-                <h2 className="accordion-header">
-                  <button
-                    className="accordion-button collapsed"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#panelsStayOpen-collapseFour"
-                    aaria-expanded="false"
-                    aria-controls="panelsStayOpen-collapseFour"
-                  >
-                    Contact
-                  </button>
-                </h2>
-                <div
-                  id="panelsStayOpen-collapseFour"
-                  className="accordion-collapse collapse"
-                >
-                  <div className="accordion-body">
-                    <a href="https://wa.me/919817100103" target="_blank" rel="noopener noreferrer"  style={{ color: 'blue', textDecoration: 'none',fontSize:'1.3rem' }}>
-                      Message me on WhatsApp
-                    </a>
-                    <br/>
-                  </div>
-                </div>
-                
-              </div>
-              <div className="my-3">
-              <strong style={{fontSize:"1.6rem"}}>Explore my other project:</strong> 
-              <a  href="https://codingwithbhavesh.github.io/Lock_information/"  target="_blank" rel="noopener noreferrer"  style={{ color: 'blue', textDecoration: 'none' }}> LockInfo</a>
-            </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-export default About;
+export default function About() {
+  return <section className="about-page">
+    <h1 className="h2 mb-3">About</h1>
+    <details className="tool-panel mb-2" open>
+      <summary>About the App</summary>
+      <p className="mt-2 mb-0">BhaveshApp is a personal project where I build useful text tools and experiment with web development.</p>
+    </details>
+    <details className="tool-panel mb-2">
+      <summary>About Me</summary>
+      <p className="mt-2 mb-0">Hi, I'm Bhavesh, a first-year B.Tech CSE student interested in programming and building useful applications.</p>
+    </details>
+    <details className="tool-panel mb-2">
+      <summary>Acknowledgements</summary>
+      <p className="mt-2 mb-0">I'm grateful to my family and friends for their support and encouragement.</p>
+    </details>
+    <details className="tool-panel mb-2">
+      <summary>Contact</summary>
+      <p className="mt-2 mb-0"><a href="https://github.com/CodingWithBhavesh" target="_blank" rel="noopener noreferrer">Find me on GitHub</a></p>
+    </details>
+    <p className="mt-4">Explore my other project: <a href="https://codingwithbhavesh.github.io/Lock_information/" target="_blank" rel="noopener noreferrer">LockInfo</a></p>
+  </section>;
+}
