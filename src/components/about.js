@@ -42,7 +42,7 @@ const About = (props) => {
                     type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#panelsStayOpen-collapseTwo"
-                    aria-expanded="false"
+                    aaria-expanded="false"
                     aria-controls="panelsStayOpen-collapseTwo"
                   >
                     About Me
@@ -64,7 +64,7 @@ const About = (props) => {
                     type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#panelsStayOpen-collapseThree"
-                    aria-expanded="false"
+                    aaria-expanded="false"
                     aria-controls="panelsStayOpen-collapseThree"
                   >
                     Acknowledgements
@@ -83,7 +83,7 @@ const About = (props) => {
                     type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#panelsStayOpen-collapseFour"
-                    aria-expanded="false"
+                    aaria-expanded="false"
                     aria-controls="panelsStayOpen-collapseFour"
                   >
                     Contact
@@ -94,7 +94,7 @@ const About = (props) => {
                   className="accordion-collapse collapse"
                 >
                   <div className="accordion-body">
-                    <a href="https://wa.me/919817100103" target="_blank"  style={{ color: 'blue', textDecoration: 'none',fontSize:'1.3rem' }}>
+                    <a href="https://wa.me/919817100103" target="_blank" rel="noopener noreferrer"  style={{ color: 'blue', textDecoration: 'none',fontSize:'1.3rem' }}>
                       Message me on WhatsApp
                     </a>
                     <br/>
@@ -104,7 +104,7 @@ const About = (props) => {
               </div>
               <div className="my-3">
               <strong style={{fontSize:"1.6rem"}}>Explore my other project:</strong> 
-              <a  href="https://codingwithbhavesh.github.io/Lock_information/"  target="_blank"  style={{ color: 'blue', textDecoration: 'none' }}> LockInfo</a>
+              <a  href="https://codingwithbhavesh.github.io/Lock_information/"  target="_blank" rel="noopener noreferrer"  style={{ color: 'blue', textDecoration: 'none' }}> LockInfo</a>
             </div>
             </div>
           </div>

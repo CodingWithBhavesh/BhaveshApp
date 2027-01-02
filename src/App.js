@@ -22,36 +22,13 @@ const App = (props) =>  {
   //   document.body.classList.remove('bg-success')
   //   document.body.classList.remove('bg-warning')
   // }
-  const toggleMode = (color)=>{
-    // removeBgcolor();
-    // document.body.classList.add('bg-'+color)
-    if( mode === "light") {
-      document.body.style.backgroundColor ='#2e2e2e'
-      setMode('dark');
-      showAlert("Dark mode enable sucessfully","success");
-      document.title =  'TextTransformation - Dark';
-      setInterval(() => {
-        document.title =  'TextTransformation is amazing app';
-      }, 2000);
-      setInterval(() => {
-        document.title =  'Install (bhavesh) My app';
-      }, 1500);
-;
-    }
-    else{ 
-      document.body.style.backgroundColor ='white';
-      setMode('light'); 
-      showAlert("Light mode enable sucessfully","success")
-      document.title =  'TextTransformation - Light'
-      setInterval(() => {
-        document.title =  'TextTransformation is amazing app'
-      }, 2000);
-      setInterval(() => {
-        document.title =  'Install My app'
-      }, 1500)
-    }
-
-  }
+  const toggleMode = () => {
+    const next = mode === 'light' ? 'dark' : 'light';
+    document.body.style.backgroundColor = next === 'dark' ? '#2e2e2e' : 'white';
+    setMode(next);
+    showAlert(next === 'dark' ? 'Dark mode enable sucessfully' : 'Light mode enable sucessfully', 'success');
+    document.title = 'TextTransformation - ' + (next === 'dark' ? 'Dark' : 'Light');
+  };
 
   const [alert,setAlert] = useState(null)// means initial value on alert is null
 
